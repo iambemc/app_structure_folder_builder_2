@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Folder Structure Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .folder-tree {
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+        }
+        .folder-item {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .folder-item:hover {
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+        .folder-icon::before {
+            content: "📁 ";
+        }
+        .file-icon::before {
+            content: "📄 ";
+        }
+        .collapsed > .children {
+            display: none;
+        }
+        .expand-icon {
+            display: inline-block;
+            width: 20px;
+            transition: transform 0.2s;
+        }
+        .collapsed .expand-icon {
+            transform: rotate(-90deg);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-3">📂 App Folder Structure Guide</h1>
+            <p class="text-gray-600 text-lg">Learn how to organize your projects professionally</p>
+        </header>
+
+        <!-- App Type Selector -->
+        <div class="mb-8 bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Select Project Type:</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button onclick="showStructure('react')" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md">
+                    ⚛️ React App
+                </button>
+                <button onclick="showStructure('nextjs')" class="bg-black hover:bg-gray-800 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md">
+                    ▲ Next.js App
+                </button>
+                <button onclick="showStructure('node')" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md">
+                    🟢 Node.js API
+                </button>
+                <button onclick="showStructure('fullstack')" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md">
+                    🚀 Full Stack
+                </button>
+                <button onclick="showStructure('vue')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md">
+                    💚 Vue.js App
+                </button>
+                <button onclick="showStructure('angular')" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md">
+                    🅰️ Angular App
+                </button>
+                <button onclick="showStructure('mobile')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md">
+                    📱 React Native
+                </button>
+                <button onclick="showStructure('python')" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md">
+                    🐍 Python/Django
+                </button>
+            </div>
+        </div>
+
+        <!-- Structure Display -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Folder Tree -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                    <span class="mr-2">🌳</span>
+                    <span id="structure-title">Folder Structure</span>
+                </h3>
+                <div id="folder-structure" class="folder-tree bg-gray-50 p-4 rounded border border-gray-200 overflow-x-auto">
+                    <p class="text-gray-500 text-center py-8">Select a project type to see its structure</p>
+                </div>
+            </div>
+
+            <!-- Explanation -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                    <span class="mr-2">📚</span>
+                    Description
+                </h3>
+                <div id="structure-explanation" class="text-gray-700 space-y-3">
+                    <p class="text-gray-500">Select a project type to see its explanation</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Best Practices -->
+        <div class="mt-8 bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                <span class="mr-2">✨</span>
+                General Best Practices
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-blue-900 mb-2">📋 Naming Conventions</h4>
+                    <ul class="text-sm text-blue-800 space-y-1">
+                        <li>• Use lowercase for folders</li>
+                        <li>• Use kebab-case or camelCase consistently</li>
+                        <li>• Name files descriptively</li>
+                        <li>• Keep names concise but clear</li>
+                    </ul>
+                </div>
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-green-900 mb-2">🗂️ Organization</h4>
+                    <ul class="text-sm text-green-800 space-y-1">
+                        <li>• Group by feature or type</li>
+                        <li>• Keep related files together</li>
+                        <li>• Separate concerns (UI, logic, data)</li>
+                        <li>• Use index files for clean imports</li>
+                    </ul>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-purple-900 mb-2">🔒 Security</h4>
+                    <ul class="text-sm text-purple-800 space-y-1">
+                        <li>• Use .gitignore for sensitive files</li>
+                        <li>• Store secrets in .env files</li>
+                        <li>• Never commit API keys</li>
+                        <li>• Keep dependencies updated</li>
+                    </ul>
+                </div>
+                <div class="bg-orange-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-orange-900 mb-2">📦 Scalability</h4>
+                    <ul class="text-sm text-orange-800 space-y-1">
+                        <li>• Plan for growth from the start</li>
+                        <li>• Use modular architecture</li>
+                        <li>• Avoid deep nesting (max 3-4 levels)</li>
+                        <li>• Document your structure</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const structures = {
+            react: {
+                title: "React App Structure",
+                tree: `my-react-app/
+├── public/
+│   ├── index.html
+│   ├── favicon.ico
+│   └── manifest.json
+├── src/
+│   ├── assets/
+│   │   ├── images/
+│   │   └── styles/
+│   ├── components/
+│   │   ├── common/
+│   │   │   ├── Button.jsx
+│   │   │   └── Input.jsx
+│   │   └── layout/
+│   │       ├── Header.jsx
+│   │       └── Footer.jsx
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   └── About.jsx
+│   ├── hooks/
+│   │   └── useAuth.js
+│   ├── utils/
+│   │   └── helpers.js
+│   ├── services/
+│   │   └── api.js
+│   ├── context/
+│   │   └── AuthContext.js
+│   ├── App.jsx
+│   ├── index.js
+│   └── index.css
+├── .gitignore
+├── package.json
+└── README.md`,
+                explanation: `
+                    <div class="space-y-3">
+                        <p><strong class="text-blue-600">public/</strong> - Static files served directly</p>
+                        <p><strong class="text-blue-600">src/components/</strong> - Reusable UI components</p>
+                        <p><strong class="text-blue-600">src/pages/</strong> - Page-level components</p>
+                        <p><strong class="text-blue-600">src/hooks/</strong> - Custom React hooks</p>
+                        <p><strong class="text-blue-600">src/services/</strong> - API calls and external services</p>
+                        <p><strong class="text-blue-600">src/context/</strong> - React Context providers</p>
+                        <p><strong class="text-blue-600">src/utils/</strong> - Helper functions and utilities</p>
+                        <p class="bg-yellow-50 p-3 rounded border-l-4 border-yellow-500">
+                            <strong>💡 Tip:</strong> Organize components by feature or domain for larger apps.
+                        </p>
+                    </div>
+                `
+            },
+            nextjs: {
+                title: "Next.js App Structure (App Router)",
+                tree: `my-next-app/
+├── app/
+│   ├── (auth)/
+│   │   ├── login/
+│   │   │   └── page.js
+│   │   └── register/
+│   │       └── page.js
+│   ├── api/
+│   │   └── users/
+│   │       └── route.js
+│   ├── dashboard/
+│   │   ├── layout.js
+│   │   └── page.js
+│   ├── layout.js
+│   ├── page.js
+│   └── globals.css
+├── components/
+│   ├── ui/
+│   │   └── Button.jsx
+│   └── forms/
+│       └── LoginForm.jsx
+├── lib/
+│   ├── db.js
+│   └── utils.js
+├── public/
+│   ├── images/
+│   └── fonts/
+├── .env.local
+├── next.config.js
+├── package.json
+└── README.md`,
+                explanation: `
+                    <div class="space-y-3">
+                        <p><strong class="text-blue-600">app/</strong> - App Router directory (Next.js 13+)</p>
+                        <p><strong class="text-blue-600">app/(auth)/</strong> - Route groups for organization</p>
+                        <p><strong class="text-blue-600">app/api/</strong> - API route handlers</p>
+                        <p><strong class="text-blue-600">components/</strong> - Shared React components</p>
+                        <p><strong class="text-blue-600">lib/</strong> - Server-side utilities and database</p>
+                        <p><strong class="text-blue-600">public/</strong> - Static assets</p>
+                        <p class="bg-yellow-50 p-3 rounded border-l-4 border-yellow-500">
+                            <strong>💡 Tip:</strong> Use layout.js for shared layouts and loading.js for loading states.
+                        </p>
+                    </div>
+                `
+            },
+            node: {
+                title: "Node.js API Structure",
+                tree: `my-api/
+├── src/
+│   ├── config/
+│   │   ├── database.js
+│   │   └── env.js
+│   ├── controllers/
+│   │   ├── userController.js
+│   │   └── authController.js
+│   ├── models/
+│   │   └── User.js
+│   ├── routes/
+│   │   ├── userRoutes.js
+│   │   └── authRoutes.js
+│   ├── middleware/
+│   │   ├── auth.js
+│   │   ├── errorHandler.js
+│   │   └── validator.js
+│   ├── services/
+│   │   └── emailService.js
+│   ├── utils/
+│   │   └── logger.js
+│   └── app.js
+├── tests/
+│   ├── unit/
+│   └── integration/
+├── .env
+├── .gitignore
+├── package.json
+└── server.js`,
+                explanation: `
+                    <div class="space-y-3">
+                        <p><strong class="text-blue-600">config/</strong> - Configuration files and environment setup</p>
+                        <p><strong class="text-blue-600">controllers/</strong> - Route handlers and business logic</p>
+                        <p><strong class="text-blue-600">models/</strong> - Database models and schemas</p>
+                        <p><strong class="text-blue-600">routes/</strong> - API endpoint definitions</p>
+                        <p><strong class="text-blue-600">middleware/</strong> - Express middleware functions</p>
+                        <p><strong class="text-blue-600">services/</strong> - External services and integrations</p>
+                        <p class="bg-yellow-50 p-3 rounded border-l-4 border-yellow-500">
+                            <strong>💡 Tip:</strong> Follow MVC pattern for clear separation of concerns.
+                        </p>
+                    </div>
+                `
+            },
+            fullstack: {
+                title: "Full Stack MERN Structure",
+                tree: `my-fullstack-app/
+├── client/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── App.jsx
+│   └── package.json
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   └── app.js
+│   └── package.json
+├── shared/
+│   └── types/
+│       └── user.types.js
+├── .gitignore
+├── docker-compose.yml
+└── README.md`,
+                explanation: `
+                    <div class="space-y-3">
+                        <p><strong class="text-blue-600">client/</strong> - Frontend React application</p>
+                        <p><strong class="text-blue-600">server/</strong> - Backend Node.js API</p>
+                        <p><strong class="text-blue-600">shared/</strong> - Code shared between frontend and backend</p>
+                        <p><strong class="text-blue-600">docker-compose.yml</strong> - Container orchestration</p>
+                        <p class="bg-yellow-50 p-3 rounded border-l-4 border-yellow-500">
+                            <strong>💡 Tip:</strong> Use monorepo tools like Turborepo or Nx for better management.
+                        </p>
+                        <p class="bg-blue-50 p-3 rounded border-l-4 border-blue-500">
+                            <strong>🚀 Pro:</strong> Keep separate package.json files for independent dependency management.
+                        </p>
+                    </div>
+                `
+            },
+            vue: {
+                title: "Vue.js App Structure",
+                tree: `my-vue-app/
+├── public/
+│   └── index.html
+├── src/
+│   ├── assets/
+│   │   └── styles/
+│   ├── components/
+│   │   ├── common/
+│   │   └── layout/
+│   ├── views/
+│   │   ├── Home.vue
+│   │   └── About.vue
+│   ├── router/
+│   │   └── index.js
+│   ├── store/
+│   │   ├── modules/
+│   │   │   └── user.js
+│   │   └── index.js
+│   ├── composables/
+│   │   └── useAuth.js
+│   ├── services/
+│   │   └── api.js
+│   ├── App.vue
+│   └── main.js
+├── .gitignore
+├── package.json
+└── vite.config.js`,
+                explanation: `
+                    <div class="space-y-3">
+                        <p><strong class="text-blue-600">components/</strong> - Reusable Vue components</p>
+                        <p><strong class="text-blue-600">views/</strong> - Page-level components (routes)</p>
+                        <p><strong class="text-blue-600">router/</strong> - Vue Router configuration</p>
+                        <p><strong class="text-blue-600">store/</strong> - Vuex/Pinia state management</p>
+                        <p><strong class="text-blue-600">composables/</strong> - Vue 3 Composition API composables</p>
+                        <p class="bg-yellow-50 p-3 rounded border-l-4 border-yellow-500">
+                            <strong>💡 Tip:</strong> Use composables for reusable reactive logic in Vue 3.
+                        </p>
+                    </div>
+                `
+            },
+            angular: {
+                title: "Angular App Structure",
+                tree: `my-angular-app/
+├── src/
+│   ├── app/
+│   │   ├── core/
+│   │   │   ├── services/
+│   │   │   ├── guards/
+│   │   │   └── interceptors/
+│   │   ├── shared/
+│   │   │   ├── components/
+│   │   │   ├── directives/
+│   │   │   └── pipes/
+│   │   ├── features/
+│   │   │   ├── home/
+│   │   │   │   ├── home.component.ts
+│   │   │   │   ├── home.component.html
+│   │   │   │   └── home.module.ts
+│   │   │   └── users/
+│   │   ├── app.component.ts
+│   │   └── app.module.ts
+│   ├── assets/
+│   ├── environments/
+│   │   ├── environment.ts
+│   │   └── environment.prod.ts
+│   └── index.html
+├── angular.json
+├── package.json
+└── tsconfig.json`,
+                explanation: `
+                    <div class="space-y-3">
+                        <p><strong class="text-blue-600">core/</strong> - Singleton services, guards, interceptors</p>
+                        <p><strong class="text-blue-600">shared/</strong> - Reusable components, directives, pipes</p>
+                        <p><strong class="text-blue-600">features/</strong> - Feature modules (lazy-loaded)</p>
+                        <p><strong class="text-blue-600">environments/</strong> - Environment-specific configs</p>
+                        <p class="bg-yellow-50 p-3 rounded border-l-4 border-yellow-500">
+                            <strong>💡 Tip:</strong> Each feature should have its own module for lazy loading.
+                        </p>
+                    </div>
+                `
+            },
+            mobile: {
+                title: "React Native App Structure",
+                tree: `my-mobile-app/
+├── android/
+├── ios/
+├── src/
+│   ├── assets/
+│   │   ├── images/
+│   │   └── fonts/
+│   ├── components/
+│   │   ├── common/
+│   │   └── layout/
+│   ├── screens/
+│   │   ├── HomeScreen.js
+│   │   └── ProfileScreen.js
+│   ├── navigation/
+│   │   └── AppNavigator.js
+│   ├── hooks/
+│   ├── services/
+│   │   └── api.js
+│   ├── store/
+│   │   └── slices/
+│   ├── utils/
+│   └── App.js
+├── .gitignore
+├── app.json
+├── package.json
+└── README.md`,
+                explanation: `
+                    <div class="space-y-3">
+                        <p><strong class="text-blue-600">android/ & ios/</strong> - Native platform code</p>
+                        <p><strong class="text-blue-600">screens/</strong> - Screen-level components</p>
+                        <p><strong class="text-blue-600">navigation/</strong> - React Navigation setup</p>
+                        <p><strong class="text-blue-600">components/</strong> - Reusable UI components</p>
+                        <p><strong class="text-blue-600">store/</strong> - Redux/Context state management</p>
+                        <p class="bg-yellow-50 p-3 rounded border-l-4 border-yellow-500">
+                            <strong>💡 Tip:</strong> Keep platform-specific code minimal and in separate files.
+                        </p>
+                    </div>
+                `
+            },
+            python: {
+                title: "Python/Django App Structure",
+                tree: `my_django_project/
+├── my_django_project/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+├── apps/
+│   ├── users/
+│   │   ├── migrations/
+│   │   ├── models.py
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── urls.py
+│   │   └── tests.py
+│   └── products/
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── images/
+├── templates/
+│   ├── base.html
+│   └── home.html
+├── media/
+├── requirements.txt
+├── .env
+└── manage.py`,
+                explanation: `
+                    <div class="space-y-3">
+                        <p><strong class="text-blue-600">my_django_project/</strong> - Main project settings</p>
+                        <p><strong class="text-blue-600">apps/</strong> - Django apps (modular components)</p>
+                        <p><strong class="text-blue-600">static/</strong> - CSS, JavaScript, images</p>
+                        <p><strong class="text-blue-600">templates/</strong> - HTML templates</p>
+                        <p><strong class="text-blue-600">media/</strong> - User-uploaded files</p>
+                        <p class="bg-yellow-50 p-3 rounded border-l-4 border-yellow-500">
+                            <strong>💡 Tip:</strong> Each app should be self-contained and reusable.
+                        </p>
+                    </div>
+                `
+            }
+        };
+
+        function showStructure(type) {
+            const structure = structures[type];
+            document.getElementById('structure-title').textContent = structure.title;
+            
+            const treeHTML = structure.tree.split('\n').map(line => {
+                const isFolder = line.includes('/') && line.trim().endsWith('/');
+                const iconClass = isFolder ? 'folder-icon' : 'file-icon';
+                return `<div class="${iconClass}">${escapeHtml(line)}</div>`;
+            }).join('');
+            
+            document.getElementById('folder-structure').innerHTML = treeHTML;
+            document.getElementById('structure-explanation').innerHTML = structure.explanation;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Show React structure by default
+        showStructure('react');
+    </script>
+</body>
+</html>
